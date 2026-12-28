@@ -2,6 +2,16 @@
 
 A Turkish invoice reconciliation workspace for accounting teams. Compare two ledgers, investigate discrepancies and export review evidence. The interface is in Turkish. See OKU.txt for Windows setup.
 
+## Source code
+
+[Download source ZIP](https://github.com/azizfurkanyetiskin/auditflow/archive/refs/heads/main.zip) · [Java backend](src/main/java/tr/audit/) · [React frontend](web/) · [Unit tests](src/test/java/tr/audit/)
+
+| Feature | Java / Spring Boot | React / TypeScript |
+| --- | --- | --- |
+| Invoice matching and VAT checks | [Engine.java](src/main/java/tr/audit/Engine.java) | [main.tsx](web/main.tsx) |
+| Current accounts and bank balances | [Balances.java](src/main/java/tr/audit/Balances.java) | [balances.tsx](web/balances.tsx) |
+| API and data handling | [App.java](src/main/java/tr/audit/App.java) | [data.ts](web/data.ts) |
+
 ## Run
 
 The source repository excludes compiled binaries. Build from source below, then copy target/AuditFlow.jar to the project root. A prebuilt distribution already includes this file. With Java 21 installed, run `java -jar AuditFlow.jar` from the extracted directory or use Baslat.bat on Windows. Open http://127.0.0.1:8787 and choose **Yeni şirket oluştur**. The embedded H2 database persists in ./data. Start with **Örnek veriyi çalıştır** to generate 49 invoice keys including 7 exceptions. The signed difference is TRY 16,250 and the sum of absolute differences is TRY 22,350.
