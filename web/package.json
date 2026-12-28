@@ -1,0 +1,24 @@
+{
+  "name": "auditflow-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild main.tsx --bundle --minify --outfile=../src/main/resources/static/app.js --legal-comments=linked"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.468.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

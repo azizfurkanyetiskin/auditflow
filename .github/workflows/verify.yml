@@ -1,0 +1,21 @@
+name: Verify AuditFlow
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --legacy-peer-deps && npm run build
+        working-directory: web
+      - run: mvn -B verify
+      - run: |
+          java -jar target/AuditFlow.jar --server.port=8789 --spring.datasource.url=jdbc:h2:mem:test &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8789/
+          python3 tests/permissions.py

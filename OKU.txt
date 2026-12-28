@@ -1,0 +1,32 @@
+AuditFlow 1.1 • Yerel portföy sürümü
+
+1. ZIP içeriğini yazılabilir bir klasöre çıkar. Java 21 kurulu olmalı.
+2. Windows'ta Baslat.bat dosyasına çift tıkla. Yönetici yetkisi gerekmez.
+   Alternatif olarak bu klasörde terminal açıp java -jar AuditFlow.jar çalıştır.
+3. Tarayıcıda http://127.0.0.1:8787 adresini aç.
+4. Yeni şirket oluştur. Kullanıcı adında küçük İngilizce harf kullan. En az 10 karakterlik benzersiz bir şifre belirle.
+5. Örnek veriyi çalıştır. 49 farklı faturanın 42'si eşleşir, 7'si incelemeye ayrılır.
+6. Yeni mutabakat ekranında examples klasöründeki Defter.xlsx ve KarsiTaraf.pdf dosyalarını seç. Tek kayıt eşleşir.
+7. Satıra tıklayarak iki listenin kaynak değerlerini incele. PDF için yazdırma ekranında PDF olarak kaydet seçeneğini kullan.
+8. Durdurmak için terminalde Ctrl+C kullan. Sonraki açılışta aynı klasörü kullan.
+
+Raporlar ve hesaplar data klasöründe kalır. Bu klasörü paylaşma. Şifre kurtarma işlevi yok.
+Sunucuya gerçek müşteri verisi koymadan önce erişim, yedekleme ve veri koruma kontrolleri gerekir.
+Yapay zekâ isteğe bağlıdır. Ayrıntılar README.md içinde.
+
+1.1 • Cari hesap ve banka bakiyesi
+Eski sürümü kapat. Önce data klasörünün bir kopyasını yedekle.
+Yeni sürümü ayrı klasöre çıkar. Eski kayıtlarını kullanmak için data klasörünün kopyasını
+yeni AuditFlow.jar ile aynı dizine koy. İki sürümü aynı anda çalıştırma.
+
+Cari hesap veya Banka bakiyesi menüsüne gir. Örnek kontrolü çalıştır ya da examples
+içindeki Cari-Defter ve Cari-Harici dosyalarını birlikte yükle. Banka için Banka-Defter
+ve Banka-Harici çiftini seç. Gerçek dosyalar hazırlarken örnek satırları kaldır.
+Her iki dosyada da aynı hesap kodu ve aynı kapanış tarihini kullan.
+Hesap kodunu metin biçiminde gir. Her satır bir hesabın TL cinsinden özetidir.
+
+Cari hesapta her iki tarafın kendi defterinde borç pozitif, alacak negatif.
+Banka ekstresinde artı bakiye pozitif, eksi bakiye negatif. Kullanılabilir bakiye yerine
+ekstre kapanışını kullan. Açılış ve iki hareket sütununu birlikte doldur ya da üçünü de
+boş bırak. Kapanış kontrolü için açılış + borç − alacak veya açılış + giriş − çıkış kullanılır.
+Bu işlem fiş ve hareketleri tek tek eşleştirmez. Raporlar ilgili modülün altında saklanır.

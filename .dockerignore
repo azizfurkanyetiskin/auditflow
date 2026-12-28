@@ -1,0 +1,7 @@
+target/
+data/
+web/node_modules/
+.env
+*.jar
+*.log
+src/main/resources/static/app.*
